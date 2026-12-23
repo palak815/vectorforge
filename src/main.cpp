@@ -1,14 +1,8 @@
 #include <iostream>
-#include "vectorforge/vector_store.h"
+#include "vectorforge/kmeans.h"
 using namespace std;
 
 int main() {
-    VectorStore store;
-    store.add(1, {1, 2, 3});
-    store.add(2, {4, 5, 6});
-    store.add(3, {-1, -2, -3});
-
-    for (auto result : store.search({1, 2, 3}, 2)) {
-        cout << "ID: " << result.second << "  Score: " << result.first << "\n";
-    }
+    vector<float> c = meanVector({{1, 2}, {2, 3}, {3, 4}});
+    cout << c[0] << " " << c[1] << "\n";
 }
