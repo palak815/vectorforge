@@ -1,10 +1,14 @@
 #include <iostream>
-#include "vectorforge/metrics.h"
+#include "vectorforge/vector_store.h"
 using namespace std;
 
 int main() {
-    vector<float> a = {1, 2, 3}, b = {4, 5, 6};
-    cout << "Dot: " << dotProduct(a, b) << "\n";
-    cout << "Euclidean: " << euclideanDistance(a, b) << "\n";
-    cout << "Cosine: " << cosineSimilarity(a, b) << "\n";
+    VectorStore store;
+    store.add(1, {1, 2, 3});
+    store.add(2, {4, 5, 6});
+    store.add(3, {-1, -2, -3});
+
+    for (auto result : store.search({1, 2, 3}, 2)) {
+        cout << "ID: " << result.second << "  Score: " << result.first << "\n";
+    }
 }
