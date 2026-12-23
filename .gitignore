@@ -67,6 +67,8 @@ vcpkg_installed/
 Testing/
 .cache/
 
-build/
+# Data
 data/
-*.exe
+
+# VS Code settings
+.vscode/
