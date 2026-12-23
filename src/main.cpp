@@ -3,6 +3,9 @@
 using namespace std;
 
 int main() {
-    vector<float> c = meanVector({{1, 2}, {2, 3}, {3, 4}});
-    cout << c[0] << " " << c[1] << "\n";
+    vector<vector<float>> points = {{1, 2}, {8, 9}, {2, 1}, {9, 8}};
+
+    for (auto c : kmeans(points, 2, 10)) {
+        cout << c[0] << " " << c[1] << "\n";
+    }
 }

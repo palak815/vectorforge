@@ -31,3 +31,24 @@ std::vector<float> meanVector(const std::vector<std::vector<float>>& points) {
     }
     return mean;
 }
+
+std::vector<std::vector<float>> kmeans(const std::vector<std::vector<float>>& points, int k, int iterations) {
+    // shuru mein pehle k points hi centroid
+    std::vector<std::vector<float>> centroids(points.begin(), points.begin() + k);
+
+    for (int it = 0; it < iterations; it++) {
+        std::vector<std::vector<std::vector<float>>> groups(k);
+
+        for (size_t i = 0; i < points.size(); i++) {
+            int c = nearestCentroid(points[i], centroids);
+            groups[c].push_back(points[i]);
+        }
+
+        for (int c = 0; c < k; c++) {
+            if (!groups[c].empty()) {
+                centroids[c] = meanVector(groups[c]);
+            }
+        }
+    }
+    return centroids;
+}
