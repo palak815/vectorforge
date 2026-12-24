@@ -1,18 +1,42 @@
 #include <iostream>
+#include <random>
+#include <set>
 #include "vectorforge/ivf.h"
 using namespace std;
 
 int main() {
-    vector<vector<float>> points = {{1, 9}, {9, 1}, {2, 8}, {8, 2}};
+    mt19937 gen(42);  // har baar same random data
+    uniform_real_distribution<float> dist(-1, 1);
 
-    IVFIndex index;
-    index.train(points, 2);
+    auto randomVector = [&]() {
+        vector<float> v(16);
+        for (float& x : v) x = dist(gen);
+        return v;
+    };
 
-    for (int i = 0; i < 4; i++) {
-        index.add(i + 1, points[i]);
+    // 1000 random vectors
+    vector<vector<float>> points;
+    for (int i = 0; i < 1000; i++) points.push_back(randomVector());
+
+    VectorStore brute;
+    IVFIndex ivf;
+    ivf.train(points, 10);
+    for (int i = 0; i < 1000; i++) {
+        brute.add(i, points[i]);
+        ivf.add(i, points[i]);
     }
 
-    for (auto result : index.search({1, 8}, 2)) {
-        cout << "ID: " << result.second << "  Score: " << result.first << "\n";
+    // 100 random queries
+    vector<vector<float>> queries;
+    for (int i = 0; i < 100; i++) queries.push_back(randomVector());
+
+    for (int nprobe : {1, 2, 5, 10}) {
+        int found = 0;
+        for (auto& q : queries) {
+            set<int> correct;
+            for (auto r : brute.search(q, 10)) correct.insert(r.second);
+            for (auto r : ivf.search(q, 10, nprobe)) found += correct.count(r.second);
+        }
+        cout << "nprobe " << nprobe << "  recall: " << found / 10.0 << "%\n";
     }
 }
