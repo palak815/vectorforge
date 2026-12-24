@@ -12,6 +12,7 @@ class IVFIndex {
     std::vector<VectorStore> lists;
 
 public:
+    size_t dimension() const { return centroids.empty() ? 0 : centroids[0].size(); }
     void train(const std::vector<std::vector<float>>& points, int k) {
         centroids = kmeans(points, k, 10);
         lists.assign(k, VectorStore());
