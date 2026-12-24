@@ -1,0 +1,24 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='640' height='420' font-family='Arial' font-size='13'>
+<rect width='640' height='420' fill='white'/>
+<text x='320' y='30' text-anchor='middle' font-size='18'>Time per query: brute-force vs IVF</text>
+<text x='20' y='60'>Time (ms)</text>
+<line x1='60' y1='70' x2='60' y2='350' stroke='black'/>
+<line x1='60' y1='350' x2='600' y2='350' stroke='black'/>
+<rect x='100' y='347.818' width='55' height='2.18157' fill='#1f77b4'/>
+<text x='127' y='341.818' text-anchor='middle' fill='black'>0.236</text>
+<rect x='160' y='349.166' width='55' height='0.834198' fill='#ff7f0e'/>
+<text x='187' y='343.166' text-anchor='middle' fill='black'>0.0904</text>
+<text x='157' y='370' text-anchor='middle' fill='black'>1000 vectors</text>
+<rect x='280' y='326.041' width='55' height='23.9587' fill='#1f77b4'/>
+<text x='307' y='320.041' text-anchor='middle' fill='black'>2.6</text>
+<rect x='340' y='347.474' width='55' height='2.52593' fill='#ff7f0e'/>
+<text x='367' y='341.474' text-anchor='middle' fill='black'>0.274</text>
+<text x='337' y='370' text-anchor='middle' fill='black'>10000 vectors</text>
+<rect x='460' y='100' width='55' height='250' fill='#1f77b4'/>
+<text x='487' y='94' text-anchor='middle' fill='black'>27.1</text>
+<rect x='520' y='345.056' width='55' height='4.94446' fill='#ff7f0e'/>
+<text x='547' y='339.056' text-anchor='middle' fill='black'>0.536</text>
+<text x='517' y='370' text-anchor='middle' fill='black'>100000 vectors</text>
+<text x='230' y='400' text-anchor='middle' fill='#1f77b4'>Brute-force</text>
+<text x='420' y='400' text-anchor='middle' fill='#ff7f0e'>IVF (nprobe 5)</text>
+</svg>

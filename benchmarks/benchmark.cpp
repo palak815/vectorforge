@@ -12,11 +12,20 @@ double msSince(chrono::steady_clock::time_point start) {
 }
 
 int main() {
+    const int DIM = 128;
     mt19937 gen(42);
     uniform_real_distribution<float> dist(-1, 1);
+    normal_distribution<float> noise(0, 0.3f);
+
+    // 100 centers, har vector kisi ek ke aas-paas
+    vector<vector<float>> centers(100, vector<float>(DIM));
+    for (auto& c : centers)
+        for (float& x : c) x = dist(gen);
+    uniform_int_distribution<int> pick(0, 99);
+
     auto randomVector = [&]() {
-        vector<float> v(16);
-        for (float& x : v) x = dist(gen);
+        vector<float> v = centers[pick(gen)];
+        for (float& x : v) x += noise(gen);
         return v;
     };
 
@@ -38,8 +47,7 @@ int main() {
         double buildMs = msSince(start);
         for (int i = 0; i < n; i++) brute.add(i, points[i]);
 
-        // sirf vectors aur ids ka andaazan size
-        double mb = n * (16 * sizeof(float) + sizeof(int)) / 1e6;
+        double mb = n * (DIM * sizeof(float) + sizeof(int)) / 1e6;
         cout << "\n" << n << " vectors, " << groups << " groups\n";
         cout << "build: " << buildMs << " ms, data: about " << mb << " MB\n";
 
