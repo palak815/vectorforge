@@ -2,12 +2,14 @@
 #include <vector>
 #include <utility>
 #include <algorithm>
+#include <fstream>
+#include <string>
 #include "vectorforge/vector_store.h"
 #include "vectorforge/kmeans.h"
 
 class IVFIndex {
     std::vector<std::vector<float>> centroids;
-    std::vector<VectorStore> lists;  // har centroid ka apna store
+    std::vector<VectorStore> lists;
 
 public:
     void train(const std::vector<std::vector<float>>& points, int k) {
@@ -21,15 +23,13 @@ public:
     }
 
     std::vector<std::pair<float, int>> search(const std::vector<float>& query, size_t topK, size_t nprobe) const {
-        // step 1: har centroid ki distance nikalo
-        std::vector<std::pair<float, int>> order;  // {distance, group number}
+        std::vector<std::pair<float, int>> order;
         for (size_t c = 0; c < centroids.size(); c++) {
             float d = euclideanDistance(query, centroids[c]);
             order.push_back({d, c});
         }
-        std::sort(order.begin(), order.end());  // paas wala pehle
+        std::sort(order.begin(), order.end());
 
-        // step 2: paas wale nprobe groups mein dhoondo
         std::vector<std::pair<float, int>> results;
         for (size_t p = 0; p < nprobe && p < order.size(); p++) {
             int c = order[p].second;
@@ -37,9 +37,42 @@ public:
             results.insert(results.end(), part.begin(), part.end());
         }
 
-        // step 3: sabse achhe topK rakho
         std::sort(results.rbegin(), results.rend());
         if (topK < results.size()) results.resize(topK);
         return results;
+    }
+
+    bool save(const std::string& path) const {
+        std::ofstream out(path);
+        if (!out) return false;
+        out.precision(9);  // float ki value poori save ho
+
+        out << centroids.size() << "\n";
+        for (const auto& c : centroids) {
+            out << c.size();
+            for (float x : c) out << " " << x;
+            out << "\n";
+        }
+        for (const auto& list : lists) list.save(out);
+        return out.good();
+    }
+
+    bool load(const std::string& path) {
+        std::ifstream in(path);
+        size_t k;
+        if (!(in >> k)) return false;
+
+        centroids.assign(k, {});
+        lists.assign(k, VectorStore());
+        for (auto& c : centroids) {
+            size_t dim;
+            if (!(in >> dim)) return false;
+            c.resize(dim);
+            for (float& x : c) in >> x;
+        }
+        for (auto& list : lists) {
+            if (!list.load(in)) return false;
+        }
+        return true;
     }
 };
